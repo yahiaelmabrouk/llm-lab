@@ -138,4 +138,22 @@ Version 9cdef84, modèle mon-assistant:v2 en service
 
 Interface avec « mon-assistant:v2 » :
 
-CAPTURE À AJOUTER
+<img width="1190" height="881" alt="partie-8-avant" src="https://github.com/user-attachments/assets/c07300aa-948c-4790-b608-4a2352181d49" />
+
+## Partie 8 - Interface personnalisée
+
+Avant :
+
+<img width="1190" height="881" alt="partie-8-avant" src="https://github.com/user-attachments/assets/c07300aa-948c-4790-b608-4a2352181d49" />
+
+Après (version 213ea73) :
+
+<img width="1190" height="881" alt="partie-8-apres" src="https://github.com/user-attachments/assets/3dfe87e1-18e8-4d38-9301-36d885fcfaab" />
+
+Modifications : couleur principale vert canard, bandeau avec sous-titre, bulles arrondies, message d'accueil, titre d'onglet `Assistant de Yahia`. Modification personnelle : un pied de page à mon nom.
+
+Test en échec après le changement de titre (exécution 15, `deploy` ignoré) :
+
+<img width="1190" height="881" alt="partie-8-test-en-echec" src="https://github.com/user-attachments/assets/1435df89-2572-4b26-86be-4d0178a1d165" />
+
+Avec `"Assistant de" in r.text` dans `tests/test_api.py`, le pipeline repasse au vert (exécution 16, commit 213ea73).
