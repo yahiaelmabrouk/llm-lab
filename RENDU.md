@@ -91,3 +91,25 @@ Empreinte SHA-256 de v1 :
 ```
 08cf3dd18ab37ae4392fb490059ac1f1e30cf8935749f8a8d4a341b1cbf86d36  /opt/llm/v1.gguf
 ```
+
+## Parties 3 à 5 - Déploiement du modèle v1 par le pipeline
+
+Étape « Déployer le modèle » (exécution 10, commit d436273) :
+
+<img width="1190" height="937" alt="partie-5-deployer-le-modele" src="https://github.com/user-attachments/assets/e8e9c5a5-1245-4585-beca-fab4fd4434b5" />
+
+```
+Version d436273, modèle eps-assistant:v1 en service
+```
+
+En-tête « eps-assistant:v1 · modèle prêt » :
+
+CAPTURE À AJOUTER
+
+### Questions de la partie 4
+
+**Pourquoi le script ne télécharge-t-il rien quand le modèle est déjà dans Ollama ?** Le nom contient la version (`eps-assistant:v1`) : si elle est déjà installée, télécharger 2 Go serait inutile. Un retour en arrière se résume donc à changer le modèle dans `.env` et à redémarrer l'application, ce qui prend quelques secondes.
+
+**Que se passe-t-il si `MODEL_SHA256` ne correspond pas ?** Le script supprime le fichier, affiche « Empreinte différente » et s'arrête avec une erreur : le job `deploy` échoue. Le `.env` n'est pas modifié, car il ne change qu'à la fin du script. L'ancienne version reste en service.
+
+**Pourquoi le nom `eps-assistant:v1` et non `eps-assistant` ?** Chaque version garde sa propre étiquette. Plusieurs versions coexistent dans Ollama sans s'écraser, on sait laquelle est en service, et on peut revenir à l'une d'elles.
