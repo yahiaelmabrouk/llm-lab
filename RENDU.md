@@ -113,3 +113,29 @@ CAPTURE À AJOUTER
 **Que se passe-t-il si `MODEL_SHA256` ne correspond pas ?** Le script supprime le fichier, affiche « Empreinte différente » et s'arrête avec une erreur : le job `deploy` échoue. Le `.env` n'est pas modifié, car il ne change qu'à la fin du script. L'ancienne version reste en service.
 
 **Pourquoi le nom `eps-assistant:v1` et non `eps-assistant` ?** Chaque version garde sa propre étiquette. Plusieurs versions coexistent dans Ollama sans s'écraser, on sait laquelle est en service, et on peut revenir à l'une d'elles.
+
+## Parties 6 et 7 - Version v2 et retour arrière
+
+Voie choisie : **voie B** (modèle Colab de l'enseignant, publié sous le nom `mon-assistant`, version `v2`).
+
+Contenu du registre :
+
+<img width="1190" height="937" alt="partie-6-registre-v1-v2" src="https://github.com/user-attachments/assets/ad046a4f-bfc6-4b41-af04-0e3c13e0d670" />
+
+Premier déploiement de v2 (exécution 12, commit 9cdef84), avec téléchargement :
+
+<img width="1568" height="726" alt="partie-7-deploiement-v2" src="https://github.com/user-attachments/assets/30bd4d30-9b1b-4824-8367-09e9f8ff1f2f" />
+
+Retour à v1 (exécution 10 relancée), sans téléchargement, job `deploy` en 12 s :
+
+<img width="1568" height="726" alt="partie-7-retour-v1" src="https://github.com/user-attachments/assets/7fc07ad1-11ef-4d5c-b556-77986df4fcbd" />
+
+Retour à v2 (exécution 12 relancée) :
+
+```
+Version 9cdef84, modèle mon-assistant:v2 en service
+```
+
+Interface avec « mon-assistant:v2 » :
+
+CAPTURE À AJOUTER
