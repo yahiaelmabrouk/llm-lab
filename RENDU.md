@@ -102,9 +102,9 @@ Empreinte SHA-256 de v1 :
 Version d436273, modèle eps-assistant:v1 en service
 ```
 
-En-tête « eps-assistant:v1 · modèle prêt » :
+En-tête « eps-assistant:v1 · modèle prêt » (capture prise après la partie 8, d'où le nouveau style) :
 
-CAPTURE À AJOUTER
+<img width="1190" height="881" alt="bonus-a-entete-v1" src="https://github.com/user-attachments/assets/d12e87ff-c71e-4355-a67e-6ebe704a3129" />
 
 ### Questions de la partie 4
 
@@ -157,3 +157,31 @@ Test en échec après le changement de titre (exécution 15, `deploy` ignoré) :
 <img width="1190" height="881" alt="partie-8-test-en-echec" src="https://github.com/user-attachments/assets/1435df89-2572-4b26-86be-4d0178a1d165" />
 
 Avec `"Assistant de" in r.text` dans `tests/test_api.py`, le pipeline repasse au vert (exécution 16, commit 213ea73).
+
+## Partie 10 (bonus A) - Bascule directe entre v1 et v2
+
+Bascule sur v1 depuis l'instance, en 1,5 s :
+
+<img width="1190" height="937" alt="bonus-a-bascule-v1" src="https://github.com/user-attachments/assets/3813304c-3e0c-427f-80e5-f2ff988415ab" />
+
+L'en-tête passe à v1 sans recharger la page :
+
+<img width="1190" height="881" alt="bonus-a-entete-v1" src="https://github.com/user-attachments/assets/d12e87ff-c71e-4355-a67e-6ebe704a3129" />
+
+Puis à v2, après une bascule en 1,3 s :
+
+<img width="1190" height="881" alt="bonus-a-entete-v2" src="https://github.com/user-attachments/assets/45475d12-286a-4582-aebc-4d47d7066231" />
+
+La même question posée aux deux modèles (envoyée à l'API depuis l'instance ; la ligne `Modele` est l'en-tête `X-Modele` de la réponse).
+
+Réponse signée v1 :
+
+<img width="1190" height="937" alt="bonus-a-reponse-v1" src="https://github.com/user-attachments/assets/4e1e7fb7-af24-4b39-b5ba-6e69ccf52e86" />
+
+Réponse signée v2 :
+
+<img width="1190" height="937" alt="bonus-a-reponse-v2" src="https://github.com/user-attachments/assets/431e5e14-6c7b-4be6-a60a-83f611fa7d1d" />
+
+**Quel modèle est en service après un commit qui ne touche pas à `deploy/modele.env`, et pourquoi ?** v2 (`mon-assistant:v2`), même si l'application avait été basculée à la main sur v1 juste avant. À chaque exécution, le pipeline lance le script sans argument : il lit `deploy/modele.env`, qui décrit v2, et écrase le choix fait à la main dans `.env`.
+
+**Pourquoi préférer la bascule par commit en production ?** Le dépôt reste la référence : on sait qui a changé quoi et quand, les tests passent avant le déploiement, la version en service est vérifiée, et on revient en arrière en relançant une exécution. La bascule directe est plus rapide, mais elle ne laisse aucune trace dans Git et disparaît au déploiement suivant.
